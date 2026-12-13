@@ -24,9 +24,9 @@ Authors: Jean-Christophe Bourin, Eun-Young Lee
 
 Location: §2, Question 2.6, printed and PDF p. 4, specifically the part about Corollary 2.5 on the same page.
 
-Bourin and Lee prove the uniform bound at $c=\sqrt{2}$ in Corollary 2.5 and ask whether it is optimal in Question 2.6. On p. 2 they credit Teng Zhang with the two-matrix operator norm example that rules out $c=1$ in general. Corollary 3.7 establishes $c=1$ when the sum is polar Hermitian.
+Jean-Christophe Bourin and Eun-Young Lee prove the uniform upper bound in Corollary 2.5 and ask whether it is optimal in Question 2.6. Teng Zhang proves sharpness in Theorem 2.5 of his subsequent paper with two real matrices of size three and the operator norm. The same matrices are valid over the complex numbers.
 
-Previous manuscript commit: `2e94f8d59d39198a5c01611d37b148503f82edef`
+Previous manuscript commit: `354354ca1a1cec4b07b245b3365f9f07a5e7d2ab`
 
 ## 中文题面
 
