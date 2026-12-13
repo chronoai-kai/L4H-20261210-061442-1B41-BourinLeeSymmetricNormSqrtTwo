@@ -24,6 +24,30 @@
           "value": "最优常数衡量对称模的三角不等式在所有矩阵阶数、加项个数和对称范数下的统一损失。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension one and family length one are allowed. Matrices can be zero or singular. A zero family gives equality for every c. A single nonzero summand forces c ≥ 1 and hence excludes nonpositive real coefficients through the same universal predicate.",
+        "correspondence": {
+          "conclusion": "A real coefficient is admissible when the norm of the symmetric modulus of the sum is at most that coefficient times the norm of the sum of the symmetric moduli in every case. IsLeast asserts admissibility of √2 and the comparison √2 ≤ c for every admissible c.",
+          "correspondence": "The indexed family matches the paper after reindexing from 1…m to Fin m. The PSD predicates represent the operations in the displayed inequality by unique witnesses. The English and Chinese statements have the same domain, factor, nesting of operations and minimality question. Their stored displays agree exactly and the stored definitions use the same formulas.",
+          "definitions": "Mat n is the full complex n×n matrix space. The right modulus is the unique Hermitian positive semidefinite square root of the adjoint product. The symmetric modulus averages the right moduli of the matrix and of its adjoint. Symmetric norms are real-valued complex vector-space norms with independent left and right unitary invariance.",
+          "hypotheses": "The matrix order and the number of summands are arbitrary positive integers. The matrices are arbitrary and share a common square size. Every symmetric norm is allowed. The witnesses for the modulus of the sum and for each summand are constrained by the PSD square-root definitions.",
+          "reviewer": "site-review-KInKH1FOKKZUCm-u1aSe4TT3Q7PqG_T38XW8qPQS5us",
+          "scope": "The selected question is global over sizes, family lengths, and symmetric norms. Corollary 2.4 concerns eigenvalue indices and Corollary 3.7 concerns polar-Hermitian sums. Zhang's later written result supplies sharpness using the operator norm at n = 3 and m = 2, with zero extensions for n > 3. The historical source citation refers to the February version where the question was posed.",
+          "source_statement": "Bourin and Lee, arXiv:2602.19607v1, §2, printed and PDF p. 4, state the √2 bound in Corollary 2.5 and ask in Question 2.6 whether it is best possible. This target takes the symmetric-norm estimate of Corollary 2.5 as a standalone question."
+        },
+        "dependencies": "The content correspondence uses Mathlib square matrices, adjoints, unitary groups, finite sums, real order, Real.sqrt and IsLeast. The local ComplexOrder instance supplies the complex scalar partial order for Hermitian PSD quadratic forms. The mathematics uses existence and uniqueness of the PSD square root. Elaboration and formal acceptance depend on the prescribed CI for this frozen revision.",
+        "domains": "The field is ℂ and the row and column types are both Fin n. The type Fin m indexes summands. Norm outputs and comparison coefficients are in ℝ. Multipliers used for norm homogeneity are complex. The two unitary matrices range independently over the unitary group of the common size.",
+        "evidence": {
+          "audit_sha256": "45eab889ff30012e37866fc50d387f536288e6b09cda671e50094ffb4bb76538",
+          "owner_pull_request": 2,
+          "proposal_sha256": "788aab35349da95a4006e638ab249a4d40a2bf0f5074f8d63269f01efe86dc8b"
+        },
+        "nonvacuity": "The Frobenius norm is a symmetric norm in every positive dimension. Finite-dimensional PSD square roots exist and are unique for all adjoint products, so modulus witnesses exist for each matrix and each sum. Corollary 2.5 supplies a member of the admissible set and Zhang's exact ratio has positive denominator.",
+        "preparer": "site-publication-ca1f0620dd8bcf104d5b67f17558da7d46fe4d1c",
+        "reviewer": "site-review-KInKH1FOKKZUCm-u1aSe4TT3Q7PqG_T38XW8qPQS5us",
+        "source_sha256": "310bbaeb0d204017a3ae87a793f94c1affabea435efe7a1830b2b59f5d1690ef",
+        "target_digest": "2313501f6f082bc3274c3b9e1ef7564bbeff07218258be21141003dc764c1cf4"
+      },
       "source": {
         "authors": [
           "Jean-Christophe Bourin",
@@ -35,7 +59,7 @@
         "revision": "ca1f0620dd8bcf104d5b67f17558da7d46fe4d1c",
         "sha256": "310bbaeb0d204017a3ae87a793f94c1affabea435efe7a1830b2b59f5d1690ef"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2313501f6f082bc3274c3b9e1ef7564bbeff07218258be21141003dc764c1cf4"
     }
   }
