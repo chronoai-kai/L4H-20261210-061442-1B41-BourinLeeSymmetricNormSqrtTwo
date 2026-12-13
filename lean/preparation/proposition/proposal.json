@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "every pair of positive integers $n,m$, every family $X_1,\\ldots,X_m\\in M_n(\\mathbb C)$",
+      "id": "matrix-family",
+      "lean_fragment": "∀ (n m : ℕ), 0 < n → 0 < m →\n    ∀ (X : Fin m → BourinLeeSymmetricNorm.Mat n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$X^*$ is the conjugate transpose and $|X|=(X^*X)^{1/2}$ uses the positive semidefinite square root.",
+      "id": "right-modulus",
+      "lean_fragment": "open scoped ComplexOrder in\ndef BourinLeeSymmetricNorm.IsModulus {n : ℕ} (X P : BourinLeeSymmetricNorm.Mat n) : Prop :=\n  P.PosSemidef ∧ P * P = Matrix.conjTranspose X * X",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its symmetric modulus is $|X|_{\\mathrm{sym}}=(|X|+|X^*|)/2$.",
+      "id": "symmetric-modulus",
+      "lean_fragment": "∃ R L : BourinLeeSymmetricNorm.Mat n,\n    BourinLeeSymmetricNorm.IsModulus X R ∧\n    BourinLeeSymmetricNorm.IsModulus (Matrix.conjTranspose X) L ∧\n    P = (1 / 2 : ℂ) • (R + L)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A symmetric norm is a norm satisfying $\\|UXV\\|=\\|X\\|$ for every $X\\in M_n(\\mathbb C)$ and all unitary matrices $U,V\\in M_n(\\mathbb C)$.",
+      "id": "symmetric-norm",
+      "lean_fragment": "def BourinLeeSymmetricNorm.IsSymmetricNorm {n : ℕ} (N : BourinLeeSymmetricNorm.Mat n → ℝ) : Prop :=\n  (∀ A, 0 ≤ N A) ∧\n  (∀ A, N A = 0 ↔ A = 0) ∧\n  (∀ A B, N (A + B) ≤ N A + N B) ∧\n  (∀ (a : ℂ) A, N (a • A) = ‖a‖ * N A) ∧\n  (∀ (U V : Matrix.unitaryGroup (Fin n) ℂ) A,\n    N ((U : BourinLeeSymmetricNorm.Mat n) * A * (V : BourinLeeSymmetricNorm.Mat n)) = N A)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\left\\|\\left|\\sum_{k=1}^{m}X_k\\right|_{\\mathrm{sym}}\\right\\| \\le c\\,\\left\\|\\sum_{k=1}^{m}|X_k|_{\\mathrm{sym}}\\right\\|.\n$$",
+      "id": "uniform-inequality",
+      "lean_fragment": "BourinLeeSymmetricNorm.IsSymmetricModulus (∑ k, X k) S →\n        (∀ k, BourinLeeSymmetricNorm.IsSymmetricModulus (X k) (P k)) →\n        N S ≤ c * N (∑ k, P k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $\\sqrt{2}$ the smallest admissible value? Corollary 2.5 shows that $\\sqrt{2}$ is admissible.",
+      "id": "least-coefficient",
+      "lean_fragment": "IsLeast {c : ℝ | BourinLeeSymmetricNorm.IsUniformBound c} (Real.sqrt 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ca1f0620dd8bcf104d5b67f17558da7d46fe4d1c",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states that the set of real coefficients admissible for all these choices has least element the square root of two. It represents the arithmetic symmetric modulus using the uniquely determined positive semidefinite square roots and quantifies over every real-valued, two-sided unitarily invariant norm.",
+      "credit": "Jean-Christophe Bourin and Eun-Young Lee proved the upper bound in Corollary 2.5 and posed its optimality in Question 2.6 of arXiv:2602.19607v1, dated 23 February 2026. Their p. 2 separately credits Teng Zhang with a two-by-two obstruction to coefficient one. In arXiv:2603.01046v1, §2.2, Theorem 2.5 and equations (2.1) and (2.2) on p. 10 give two real three-by-three matrices with operator-norm ratio exactly the square root of two. The proof concludes on p. 11. The same pair applies to the complex matrix problem.",
+      "motivation": "The symmetric-modulus triangle inequality can fail with coefficient one. Bourin and Lee gave a uniform upper bound and asked whether it was optimal across all positive matrix sizes, nonempty finite families, and symmetric norms.",
+      "statement": "Call a real number $c$ admissible if the following inequality holds for every pair of positive integers $n,m$, every family $X_1,\\ldots,X_m\\in M_n(\\mathbb C)$, and every symmetric norm $\\|\\cdot\\|$ on $M_n(\\mathbb C)$.\n\n$$\n\\left\\|\\left|\\sum_{k=1}^{m}X_k\\right|_{\\mathrm{sym}}\\right\\| \\le c\\,\\left\\|\\sum_{k=1}^{m}|X_k|_{\\mathrm{sym}}\\right\\|.\n$$\n\nIs $\\sqrt{2}$ the smallest admissible value? Corollary 2.5 shows that $\\sqrt{2}$ is admissible.",
+      "title": "Bourin–Lee Question 2.6 on the optimal symmetric norm bound"
+    },
+    "zh": {
+      "contribution": "Lean 将问题表达为实数可取常数集合的最小元是 二的平方根。算术对称模由唯一确定的两个半正定平方根刻画。范数范围覆盖所有实值的双侧酉不变范数。",
+      "credit": "Jean-Christophe Bourin 与 Eun-Young Lee 在 2026 年 2 月 23 日的 arXiv:2602.19607v1 推论 2.5 证明统一上界，并在问题 2.6 询问其最优性。该文第 2 页还将排除常数 1 的二阶例子归功于 Teng Zhang。Zhang 后来的 arXiv:2603.01046v1 第 2.2 节定理 2.5 及第 10 页式 (2.1)、(2.2) 给出两个三阶实矩阵，其算子范数比恰为 二的平方根，证明在第 11 页结束。这对矩阵同样适用于复方阵问题。",
+      "motivation": "对称模的三角不等式在常数取 1 时可能失效。Bourin 与 Lee 给出对所有正阶数、非空有限矩阵族及对称范数成立的统一上界，并询问这个上界是否最优。",
+      "statement": "设 $c$ 为实数。如果对任意正整数 $n,m$、任意矩阵族 $X_1,\\ldots,X_m\\in M_n(\\mathbb C)$ 以及 $M_n(\\mathbb C)$ 上的任意对称范数 $\\|\\cdot\\|$，下列不等式都成立，就称 $c$ 为可取常数。\n\n$$\n\\left\\|\\left|\\sum_{k=1}^{m}X_k\\right|_{\\mathrm{sym}}\\right\\| \\le c\\,\\left\\|\\sum_{k=1}^{m}|X_k|_{\\mathrm{sym}}\\right\\|.\n$$\n\n$\\sqrt{2}$ 是否为最小的可取常数？推论 2.5 已证明 $\\sqrt{2}$ 可取。",
+      "title": "Bourin–Lee 问题 2.6 中对称范数不等式的最优常数"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-061442-1B41-BourinLeeSymmetricNormSqrtTwo",
+  "review_scope": {
+    "boundary_cases": "Dimension one and family length one are allowed. Matrices can be zero or singular. A zero family gives equality for every c. A single nonzero summand forces c ≥ 1 and hence excludes nonpositive real coefficients through the same universal predicate.",
+    "correspondence": {
+      "conclusion": "A real coefficient is admissible when the norm of the symmetric modulus of the sum is at most that coefficient times the norm of the sum of the symmetric moduli in every case. IsLeast asserts admissibility of √2 and the comparison √2 ≤ c for every admissible c.",
+      "correspondence": "The indexed family matches the paper after reindexing from 1…m to Fin m. The PSD predicates represent the operations in the displayed inequality by unique witnesses. The English and Chinese statements have the same domain, factor, nesting of operations and minimality question. Their stored displays agree exactly and the stored definitions use the same formulas.",
+      "definitions": "Mat n is the full complex n×n matrix space. The right modulus is the unique Hermitian positive semidefinite square root of the adjoint product. The symmetric modulus averages the right moduli of the matrix and of its adjoint. Symmetric norms are real-valued complex vector-space norms with independent left and right unitary invariance.",
+      "hypotheses": "The matrix order and the number of summands are arbitrary positive integers. The matrices are arbitrary and share a common square size. Every symmetric norm is allowed. The witnesses for the modulus of the sum and for each summand are constrained by the PSD square-root definitions.",
+      "reviewer": "site-review-KInKH1FOKKZUCm-u1aSe4TT3Q7PqG_T38XW8qPQS5us",
+      "scope": "The selected question is global over sizes, family lengths, and symmetric norms. Corollary 2.4 concerns eigenvalue indices and Corollary 3.7 concerns polar-Hermitian sums. Zhang's later written result supplies sharpness using the operator norm at n = 3 and m = 2, with zero extensions for n > 3. The historical source citation refers to the February version where the question was posed.",
+      "source_statement": "Bourin and Lee, arXiv:2602.19607v1, §2, printed and PDF p. 4, state the √2 bound in Corollary 2.5 and ask in Question 2.6 whether it is best possible. This target takes the symmetric-norm estimate of Corollary 2.5 as a standalone question."
+    },
+    "dependencies": "The content correspondence uses Mathlib square matrices, adjoints, unitary groups, finite sums, real order, Real.sqrt and IsLeast. The local ComplexOrder instance supplies the complex scalar partial order for Hermitian PSD quadratic forms. The mathematics uses existence and uniqueness of the PSD square root. Elaboration and formal acceptance depend on the prescribed CI for this frozen revision.",
+    "domains": "The field is ℂ and the row and column types are both Fin n. The type Fin m indexes summands. Norm outputs and comparison coefficients are in ℝ. Multipliers used for norm homogeneity are complex. The two unitary matrices range independently over the unitary group of the common size.",
+    "nonvacuity": "The Frobenius norm is a symmetric norm in every positive dimension. Finite-dimensional PSD square roots exist and are unique for all adjoint products, so modulus witnesses exist for each matrix and each sum. Corollary 2.5 supplies a member of the admissible set and Zhang's exact ratio has positive denominator.",
+    "preparer": "site-publication-ca1f0620dd8bcf104d5b67f17558da7d46fe4d1c",
+    "reviewer": "site-review-KInKH1FOKKZUCm-u1aSe4TT3Q7PqG_T38XW8qPQS5us",
+    "source_sha256": "310bbaeb0d204017a3ae87a793f94c1affabea435efe7a1830b2b59f5d1690ef",
+    "target_digest": "2313501f6f082bc3274c3b9e1ef7564bbeff07218258be21141003dc764c1cf4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jean-Christophe Bourin",
+      "Eun-Young Lee"
+    ],
+    "locator": "§2, Question 2.6, printed and PDF p. 4, specifically the part about Corollary 2.5 on the same page.",
+    "path": "README.md",
+    "prior_credit": "Jean-Christophe Bourin and Eun-Young Lee prove the uniform upper bound in Corollary 2.5 and ask whether it is optimal in Question 2.6. Teng Zhang proves sharpness in Theorem 2.5 of his subsequent paper with two real matrices of size three and the operator norm. The same matrices are valid over the complex numbers.",
+    "revision": "ca1f0620dd8bcf104d5b67f17558da7d46fe4d1c",
+    "sha256": "310bbaeb0d204017a3ae87a793f94c1affabea435efe7a1830b2b59f5d1690ef"
+  },
+  "source_digest": "310bbaeb0d204017a3ae87a793f94c1affabea435efe7a1830b2b59f5d1690ef",
+  "sources": {
+    "README.md": {
+      "sha256": "310bbaeb0d204017a3ae87a793f94c1affabea435efe7a1830b2b59f5d1690ef"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\nabbrev BourinLeeSymmetricNorm.Mat (n : ℕ) := Matrix (Fin n) (Fin n) ℂ\n\ndef BourinLeeSymmetricNorm.IsSymmetricNorm {n : ℕ} (N : BourinLeeSymmetricNorm.Mat n → ℝ) : Prop :=\n  (∀ A, 0 ≤ N A) ∧\n  (∀ A, N A = 0 ↔ A = 0) ∧\n  (∀ A B, N (A + B) ≤ N A + N B) ∧\n  (∀ (a : ℂ) A, N (a • A) = ‖a‖ * N A) ∧\n  (∀ (U V : Matrix.unitaryGroup (Fin n) ℂ) A,\n    N ((U : BourinLeeSymmetricNorm.Mat n) * A * (V : BourinLeeSymmetricNorm.Mat n)) = N A)\n\nopen scoped ComplexOrder in\ndef BourinLeeSymmetricNorm.IsModulus {n : ℕ} (X P : BourinLeeSymmetricNorm.Mat n) : Prop :=\n  P.PosSemidef ∧ P * P = Matrix.conjTranspose X * X\n\ndef BourinLeeSymmetricNorm.IsSymmetricModulus {n : ℕ} (X P : BourinLeeSymmetricNorm.Mat n) : Prop :=\n  ∃ R L : BourinLeeSymmetricNorm.Mat n,\n    BourinLeeSymmetricNorm.IsModulus X R ∧\n    BourinLeeSymmetricNorm.IsModulus (Matrix.conjTranspose X) L ∧\n    P = (1 / 2 : ℂ) • (R + L)\n\ndef BourinLeeSymmetricNorm.IsUniformBound (c : ℝ) : Prop :=\n  ∀ (n m : ℕ), 0 < n → 0 < m →\n    ∀ (X : Fin m → BourinLeeSymmetricNorm.Mat n) (N : BourinLeeSymmetricNorm.Mat n → ℝ),\n      BourinLeeSymmetricNorm.IsSymmetricNorm N →\n      ∀ (S : BourinLeeSymmetricNorm.Mat n) (P : Fin m → BourinLeeSymmetricNorm.Mat n),\n        BourinLeeSymmetricNorm.IsSymmetricModulus (∑ k, X k) S →\n        (∀ k, BourinLeeSymmetricNorm.IsSymmetricModulus (X k) (P k)) →\n        N S ≤ c * N (∑ k, P k)\n\ndef wishpool_target_prop : Prop :=\n  IsLeast {c : ℝ | BourinLeeSymmetricNorm.IsUniformBound c} (Real.sqrt 2)\n",
+    "state": "preparing",
+    "target_digest": "2313501f6f082bc3274c3b9e1ef7564bbeff07218258be21141003dc764c1cf4"
+  },
+  "target_id": "proposition"
+}
