@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The range includes n = 1, m = 1, all-zero families, and singular summands.",
+      "clause": "matrix-family",
+      "conclusion": "Every source family is one of the inputs of admissibility, with the paper index range 1…m relabelled as Fin m.",
+      "definitions": "Line 5 sets Mat n to Matrix (Fin n) (Fin n) ℂ. Both indices have size n, and the entries are complex.",
+      "dependencies": "Uses Mathlib finite types, complex matrix types and finite summation over Fin m.",
+      "hypotheses": "Positivity of n and m gives the stated positive dimension and nonempty finite family. No restrictions on the entries or any relation between n and m occur.",
+      "nonvacuity": "The one-element family containing the one-by-one identity is an admissible input family.",
+      "quantifiers": "Lines 25–28 quantify independently over every natural n and m with 0 < n and 0 < m, then over every X : Fin m → Mat n and every norm candidate on Mat n.",
+      "scope_and_credit": "Bourin–Lee v1 p. 1 defines M_n over ℂ and mentions an optional real reading as a field specialization. Corollary 2.5 on p. 4 ranges over finite families in the stated matrix space. The current statements use the default complex version.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The square root exists for singular adjoint products and is zero when X is zero.",
+      "clause": "right-modulus",
+      "conclusion": "Existence and uniqueness of the Hermitian PSD square root identify P with the right modulus (Xᴴ X)^(1/2).",
+      "definitions": "PosSemidef is Hermitian positive semidefiniteness. Under ComplexOrder, a scalar greater than or equal to zero is real and nonnegative, which is the condition on all Hermitian quadratic forms. The matrix square P * P equals Xᴴ X.",
+      "dependencies": "The local Mathlib ComplexOrder instance equips ℂ with the partial order used by Matrix.PosSemidef. The mathematical identification uses the finite-dimensional PSD square-root theorem.",
+      "hypotheses": "The candidate P is Hermitian PSD and satisfies the square equation. The input X is arbitrary.",
+      "nonvacuity": "Every adjoint product Xᴴ X is PSD. In particular the identity has the identity as its right modulus.",
+      "quantifiers": "Lines 15–17 define the relation for every n and any two matrices X and candidate root P of the same size.",
+      "scope_and_credit": "The right modulus is defined in Bourin–Lee v1 §1, p. 1. The local Lean scope supplies the scalar order for that definition and leaves the real-valued inequalities in their own definitions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The mean is zero at X = 0. For normal X, the two adjoint products agree and the mean is the common root.",
+      "clause": "symmetric-modulus",
+      "conclusion": "P is exactly the arithmetic symmetric modulus in the article.",
+      "definitions": "R is the right modulus of X and L the right modulus of Xᴴ, with the latter root squaring to XXᴴ by adjoint involution. The scalar one-half in ℂ takes the arithmetic mean of R and L.",
+      "dependencies": "Uses the preceding root relation, adjoint involution, and complex matrix addition and scalar multiplication.",
+      "hypotheses": "Each root satisfies the PSD and square conditions in IsModulus. The candidate P equals the indicated mean.",
+      "nonvacuity": "Both roots exist and are unique for each X, so the relation gives a unique symmetric modulus for each summand and for their sum.",
+      "quantifiers": "Lines 19–23 existentially bind R and L for each input matrix X and candidate P, both in the same Mat n.",
+      "scope_and_credit": "Bourin–Lee v1 §1, p. 1 defines both the arithmetic and quadratic symmetric moduli. Corollary 2.5 and this target use the arithmetic definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "N vanishes at the zero matrix and admits arbitrary positive scaling. At n = 1, the complex absolute value is an example.",
+      "clause": "symmetric-norm",
+      "conclusion": "A function satisfying the predicate is a symmetric norm on the complex matrix space in the sense used by the source. Each such norm supplies a function satisfying the predicate.",
+      "definitions": "Nonnegativity, vanishing exactly at zero, subadditivity, and absolute complex homogeneity are the norm axioms. The final equality is invariance under multiplying on the left and right by independently chosen unitary matrices. ‖a‖ is the usual complex absolute value.",
+      "dependencies": "Uses complex scalar multiplication and absolute value, real order and multiplication, and the matrix operations and unitary group from Mathlib.",
+      "hypotheses": "The norm axioms and the unitary invariance condition are exactly the constraints on N. Unitary matrices are supplied by the Mathlib unitary group and coerced to square matrices for multiplication.",
+      "nonvacuity": "The Frobenius and spectral operator norms give instances in each positive dimension. The operator norm is an available choice for the sharpness evidence.",
+      "quantifiers": "Lines 7–13 define a predicate on an arbitrary N : Mat n → ℝ. A and B range over matrices, a ranges over ℂ, and U and V independently range over all unitaries of size n. Line 28 applies this predicate to every norm candidate.",
+      "scope_and_credit": "Bourin–Lee v1 p. 3 after Corollary 2.4 calls a symmetric norm unitarily invariant and applies its triangle inequality. Page 4 ranges over all such norms.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the zero family the inequality is 0 ≤ 0. With one nonzero summand the two norm arguments coincide and the admissible coefficient must be at least one.",
+      "clause": "uniform-inequality",
+      "conclusion": "N S ≤ c * N (∑ k, P k) puts the modulus outside the sum on the left and the norm outside the sum of moduli on the right. The inequality direction and placement of the real coefficient agree with both stored statements.",
+      "definitions": "S is the symmetric modulus of ∑ k, X k. For each k, P k is the symmetric modulus of X k. Both the left and right norms use the same N on the same matrix space.",
+      "dependencies": "Uses the preceding norm and modulus predicates, finite matrix sums, and real multiplication and order.",
+      "hypotheses": "The modulus relation applies to the full sum on the left and each summand on the right. Existence and uniqueness ensure that the implications with universally quantified witnesses include every source instance.",
+      "nonvacuity": "All witnesses exist. A one-by-one identity family with absolute value has right-hand norm one before multiplication by c.",
+      "quantifiers": "Lines 25–32 take a single real c, then every positive n and m, every X and every N satisfying IsSymmetricNorm, and all S and P satisfying the displayed modulus constraints.",
+      "scope_and_credit": "Corollary 2.5, Bourin–Lee v1 p. 4, supplies precisely this inequality at c = √2. The p. 3 paragraph attributes the norm step to the triangle inequality applied to Corollary 2.3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Real.sqrt 2 is positive and the lower-bound comparison ranges over all real admissible coefficients. The stated least value itself must satisfy the same universal inequality.",
+      "clause": "least-coefficient",
+      "conclusion": "The Lean proposition is the affirmative answer to the standalone least-admissible-coefficient question, with attainment included.",
+      "definitions": "The set is exactly the real admissible coefficients. IsLeast requires membership of Real.sqrt 2, together with Real.sqrt 2 ≤ c for each member c.",
+      "dependencies": "Uses IsUniformBound, real square root and the real order in IsLeast. The written sharpness citation's real matrices give the same Gram products and singular-value norms when regarded as complex matrices.",
+      "hypotheses": "Admissibility uses the full range of sizes, family lengths, complex matrices and symmetric norms specified above.",
+      "nonvacuity": "Bourin–Lee Corollary 2.5 supplies membership. Zhang's sharpness witness has a positive operator-norm denominator 2/3 at n = 3 and m = 2.",
+      "quantifiers": "Lines 34–35 ask for one global value, Real.sqrt 2, and compare it with every real c satisfying IsUniformBound.",
+      "scope_and_credit": "Bourin–Lee v1 Q2.6, p. 4, asks about both Corollaries 2.4 and 2.5. This is the latter branch. Zhang v1 §2.2, Theorem 2.5 and (2.1)–(2.2), p. 10, give the equality witness and p. 11 concludes the sharpness argument. Remark 2.6 discusses the separate eigenvalue estimate at j = 0.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "788aab35349da95a4006e638ab249a4d40a2bf0f5074f8d63269f01efe86dc8b",
+  "repository": "lean4human/L4H-20261210-061442-1B41-BourinLeeSymmetricNormSqrtTwo",
+  "reviewer_operation": "site-review-KInKH1FOKKZUCm-u1aSe4TT3Q7PqG_T38XW8qPQS5us",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Bourin–Lee v1 p. 1 gives the complex square domain and the two moduli used here. Page 3 after Corollary 2.4 identifies symmetric norms as unitarily invariant norms. Page 4 gives the full estimate in Corollary 2.5 and names it in Question 2.6. The six anchored clauses cover the complex family and its sizes, right modulus, arithmetic symmetric modulus, real norm and unitary invariance, the inequality for all such choices, and the attained least real coefficient. The same formulas and quantification occur in the frozen English and Chinese statements, with formula agreement in the management response's definitions. Corollary 2.5 provides membership and Zhang v1 §2.2, Theorem 2.5, equations (2.1) and (2.2) provide the later sharpness evidence for this branch. The polar-Hermitian assumption belongs to a separate special-case citation.",
+  "source_digest": "310bbaeb0d204017a3ae87a793f94c1affabea435efe7a1830b2b59f5d1690ef",
+  "target_id": "proposition"
+}
